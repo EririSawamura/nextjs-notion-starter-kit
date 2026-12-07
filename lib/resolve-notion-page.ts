@@ -16,6 +16,12 @@ export async function resolveNotionPage(
   let recordMap: ExtendedRecordMap
 
   if (rawPageId && rawPageId !== 'index') {
+    try {
+      rawPageId = decodeURIComponent(rawPageId)
+    } catch {
+      // ignore malformed URI sequences
+    }
+
     pageId = parsePageId(rawPageId)!
 
     if (!pageId) {
